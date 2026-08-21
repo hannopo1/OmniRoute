@@ -227,9 +227,19 @@ npm run test:protocols:e2e
 
 **Claude Code:**
 
+The HTTP transport is off on a fresh install — enable it first in Dashboard > Endpoints > MCP
+and set the transport to `streamable-http`. The `Authorization` header is required whenever
+`requireLogin` is on (the default); the API key must carry the `manage` scope.
+`$OMNIROUTE_API_KEY` is an OmniRoute key (`sk-…`) created in Dashboard > API Manager with the
+`manage` scope enabled — not a provider key, and not the `/v1` base URL.
+
 ```bash
-claude mcp add-server omniroute --type http --url http://localhost:20128/api/mcp/stream
+export OMNIROUTE_API_KEY=sk-...   # the key value itself, no leading $
+claude mcp add --transport http omniroute http://localhost:20128/api/mcp/stream \
+  --header "Authorization: Bearer $OMNIROUTE_API_KEY"
 ```
+
+Verify with `claude mcp list` — it should report `omniroute: ... (HTTP) - Connected`.
 
 **Cursor / Cline:**
 
@@ -247,7 +257,7 @@ Add to your MCP settings:
 }
 ```
 
-**Full MCP documentation:** [MCP Server README](../../open-sse/mcp-server/README.md) — 107 tools, IDE configs, Python/TS/Go clients.
+**Full MCP documentation:** [MCP Server README](../../open-sse/mcp-server/README.md) — 109 tools, IDE configs, Python/TS/Go clients.
 
 ### A2A Setup (Agent-to-Agent Protocol)
 

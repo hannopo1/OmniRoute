@@ -467,7 +467,8 @@ omniroute contexts use default            # ← 切換回本地伺服器
 
 ```bash
 # 將完整 OmniRoute 工具集透過 MCP 提供給 Claude Code：
-claude mcp add-server omniroute --type http --url http://localhost:20128/api/mcp/stream
+claude mcp add --transport http omniroute http://localhost:20128/api/mcp/stream \
+  --header "Authorization: Bearer $OMNIROUTE_API_KEY"
 ```
 
 <sub>📖 [MCP Server](../../frameworks/MCP-SERVER.md) · [A2A Server](../../frameworks/A2A-SERVER.md) · [Agent Protocols](../../frameworks/AGENT_PROTOCOLS_GUIDE.md)</sub>

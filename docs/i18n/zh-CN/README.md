@@ -472,7 +472,8 @@ Token 权限域为 `read` / `write` / `admin`；涉及进程启动的路由仅�
 
 ```bash
 # 通过 MCP 将 OmniRoute 完整工具集赋予 Claude Code：
-claude mcp add-server omniroute --type http --url http://localhost:20128/api/mcp/stream
+claude mcp add --transport http omniroute http://localhost:20128/api/mcp/stream \
+  --header "Authorization: Bearer $OMNIROUTE_API_KEY"
 ```
 
 <sub>📖 [MCP 服务器](../../frameworks/MCP-SERVER.md) · [A2A 服务器](../../frameworks/A2A-SERVER.md) · [代理协议](../../frameworks/AGENT_PROTOCOLS_GUIDE.md)</sub>

@@ -830,8 +830,12 @@ Expose OmniRoute over **MCP**, **A2A**, a **REST API**, **webhooks** or a **remo
 </table>
 
 ```bash
-# Give Claude Code the full OmniRoute toolset over MCP:
-claude mcp add-server omniroute --type http --url http://localhost:20128/api/mcp/stream
+# Give Claude Code the full OmniRoute toolset over MCP.
+# Enable it once in Dashboard > Endpoints > MCP (transport "streamable-http"),
+# then create an OmniRoute key (Dashboard > API Manager) with the `manage` scope:
+export OMNIROUTE_API_KEY=sk-...   # the key value itself, no leading $
+claude mcp add --transport http omniroute http://localhost:20128/api/mcp/stream \
+  --header "Authorization: Bearer $OMNIROUTE_API_KEY"
 ```
 
 <sub>📖 [MCP Server](docs/frameworks/MCP-SERVER.md) · [A2A Server](docs/frameworks/A2A-SERVER.md) · [Agent Protocols](docs/frameworks/AGENT_PROTOCOLS_GUIDE.md)</sub>
