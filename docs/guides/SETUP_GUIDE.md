@@ -230,6 +230,8 @@ npm run test:protocols:e2e
 The HTTP transport is off on a fresh install — enable it first in Dashboard > Endpoints > MCP
 and set the transport to `streamable-http`. The `Authorization` header is required whenever
 `requireLogin` is on (the default); the API key must carry the `manage` scope.
+`$OMNIROUTE_API_KEY` is an OmniRoute key (`sk-…`) created in Dashboard > API Manager with the
+`manage` scope enabled — not a provider key, and not the `/v1` base URL.
 
 ```bash
 claude mcp add --transport http omniroute http://localhost:20128/api/mcp/stream \
