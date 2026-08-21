@@ -471,7 +471,8 @@ Udostępnij OmniRoute przez **MCP** lub **A2A**, a każdy zdolny do tego agent a
 
 ```bash
 # Daj Claude Code pełny zestaw narzędzi OmniRoute przez MCP:
-claude mcp add-server omniroute --type http --url http://localhost:20128/api/mcp/stream
+claude mcp add --transport http omniroute http://localhost:20128/api/mcp/stream \
+  --header "Authorization: Bearer $OMNIROUTE_API_KEY"
 ```
 
 <sub>📖 [Serwer MCP](docs/frameworks/MCP-SERVER.md) · [Serwer A2A](docs/frameworks/A2A-SERVER.md) · [Protokoły agentów](../../../docs/frameworks/AGENT_PROTOCOLS_GUIDE.md)</sub>
