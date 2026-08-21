@@ -234,6 +234,7 @@ and set the transport to `streamable-http`. The `Authorization` header is requir
 `manage` scope enabled — not a provider key, and not the `/v1` base URL.
 
 ```bash
+export OMNIROUTE_API_KEY=sk-...   # the key value itself, no leading $
 claude mcp add --transport http omniroute http://localhost:20128/api/mcp/stream \
   --header "Authorization: Bearer $OMNIROUTE_API_KEY"
 ```
